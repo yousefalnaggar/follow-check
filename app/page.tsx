@@ -83,7 +83,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-background flex flex-col items-center px-4 pb-16">
+    <main className="min-h-screen bg-background flex flex-col items-center px-3 min-[400px]:px-4 pb-16">
       {/* Top bar */}
       <div className="w-full max-w-2xl flex items-center justify-between pt-6 pb-2">
         <span className="text-sm font-bold tracking-tight text-primary">
@@ -128,7 +128,7 @@ export default function Home() {
           </Card>
 
           {/* Upload */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-4">
             <UploadBox
               label="Followers"
               hint="followers_1.json from your Instagram export"
@@ -166,7 +166,7 @@ export default function Home() {
       ) : (
         <div className="w-full max-w-2xl flex flex-col gap-5">
           {/* Summary */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 min-[280px]:grid-cols-3 gap-2 min-[400px]:gap-3">
             <SummaryCard
               value={result.notFollowingBack.length}
               label="Don't follow you back"
@@ -189,28 +189,28 @@ export default function Home() {
             <TabsList className="w-full p-1 grid grid-cols-3 bg-muted h-fit">
               <TabsTrigger
                 value="not_following_back"
-                className="flex items-center gap-1.5 text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
+                className="flex flex-col min-[400px]:flex-row items-center gap-0.5 min-[400px]:gap-1.5 text-[10px] min-[400px]:text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
               >
-                Don&apos;t Follow Back
-                <Badge className="bg-red-500/15 text-red-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
+                <span className="leading-tight text-center">Don&apos;t Follow Back</span>
+                <Badge className="bg-red-500/15 text-red-500 border-0 text-[9px] min-[400px]:text-[10px] px-1 min-[400px]:px-1.5 py-0 h-3.5 min-[400px]:h-4 rounded-full font-semibold shrink-0">
                   {result.notFollowingBack.length}
                 </Badge>
               </TabsTrigger>
               <TabsTrigger
                 value="you_dont_follow"
-                className="flex items-center gap-1.5 text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
+                className="flex flex-col min-[400px]:flex-row items-center gap-0.5 min-[400px]:gap-1.5 text-[10px] min-[400px]:text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
               >
-                You Don&apos;t Follow
-                <Badge className="bg-amber-500/15 text-amber-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
+                <span className="leading-tight text-center">You Don&apos;t Follow</span>
+                <Badge className="bg-amber-500/15 text-amber-500 border-0 text-[9px] min-[400px]:text-[10px] px-1 min-[400px]:px-1.5 py-0 h-3.5 min-[400px]:h-4 rounded-full font-semibold shrink-0">
                   {result.youDontFollow.length}
                 </Badge>
               </TabsTrigger>
               <TabsTrigger
                 value="mutual"
-                className="flex items-center gap-1.5 text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
+                className="flex flex-col min-[400px]:flex-row items-center gap-0.5 min-[400px]:gap-1.5 text-[10px] min-[400px]:text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
               >
-                Mutual
-                <Badge className="bg-green-500/15 text-green-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
+                <span className="leading-tight text-center">Mutual</span>
+                <Badge className="bg-green-500/15 text-green-500 border-0 text-[9px] min-[400px]:text-[10px] px-1 min-[400px]:px-1.5 py-0 h-3.5 min-[400px]:h-4 rounded-full font-semibold shrink-0">
                   {result.mutual.length}
                 </Badge>
               </TabsTrigger>
