@@ -2,7 +2,7 @@
 
 Compare your Instagram followers and following lists to instantly see who doesn't follow you back, who you don't follow back, and your mutual followers — all without logging in or sharing your data anywhere.
 
-**Live demo:** https://follow-check-gamma.vercel.app
+**Live demo:** https://follow-check.vercel.app
 
 ---
 
