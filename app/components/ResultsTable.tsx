@@ -63,7 +63,7 @@ export function ResultsTable({ users, emptyMessage }: ResultsTableProps) {
                       href={user.href || `https://instagram.com/${user.username}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors inline-flex"
+                      className="text-muted-foreground hover:text-primary transition-colors inline-flex cursor-pointer"
                       aria-label={`Open ${user.username} on Instagram`}
                     >
                       <ExternalLink size={14} />

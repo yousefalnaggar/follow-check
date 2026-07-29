@@ -21,7 +21,7 @@ export function SearchBar({ value, onChange, placeholder = "Search username…" 
       />
       {value && (
         <button
-          className="absolute right-2 text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute right-2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           onClick={() => onChange("")}
           aria-label="Clear search"
         >

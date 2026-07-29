@@ -1,70 +1,94 @@
-"use client"
+"use client";
 
-import { useState, useCallback } from "react"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
-import { UploadBox } from "./components/UploadBox"
-import { ResultsTable } from "./components/ResultsTable"
-import { SummaryCard } from "./components/SummaryCard"
-import { ThemeToggle } from "./components/ThemeToggle"
-import { parseFollowers, parseFollowing } from "@/lib/parser"
-import { compareFollows } from "@/lib/compare"
-import { ComparisonResult } from "@/types"
-import { AlertCircle, ArrowLeft } from "lucide-react"
+import { useState, useCallback } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { UploadBox } from "./components/UploadBox";
+import { ResultsTable } from "./components/ResultsTable";
+import { SummaryCard } from "./components/SummaryCard";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { parseFollowers, parseFollowing } from "@/lib/parser";
+import { compareFollows } from "@/lib/compare";
+import { ComparisonResult } from "@/types";
+import { AlertCircle, ArrowLeft } from "lucide-react";
 
 const HOW_IT_WORKS = [
-  <>Go to <strong className="text-foreground">Instagram → Settings → Accounts Center</strong></>,
-  <>Tap <strong className="text-foreground">Your information &amp; permissions → Export your information</strong></>,
-  <>Select your Instagram account, then choose <strong className="text-foreground">Some of your information → Followers and Following</strong></>,
-  <>Tap <strong className="text-foreground">Export to Device</strong>, choose <strong className="text-foreground">JSON</strong> and <strong className="text-foreground">All time</strong></>,
-  <>Download the ZIP, extract it, and upload <strong className="text-foreground">followers_1.json</strong> and <strong className="text-foreground">following.json</strong> below</>,
-]
+  <>
+    Go to{" "}
+    <strong className="text-foreground">
+      Instagram → Settings → Accounts Center
+    </strong>
+  </>,
+  <>
+    Tap{" "}
+    <strong className="text-foreground">
+      Your information &amp; permissions → Export your information
+    </strong>
+  </>,
+  <>
+    Select your Instagram account, then choose{" "}
+    <strong className="text-foreground">
+      Some of your information → Followers and Following
+    </strong>
+  </>,
+  <>
+    Tap <strong className="text-foreground">Export to Device</strong>, choose{" "}
+    <strong className="text-foreground">JSON</strong> and{" "}
+    <strong className="text-foreground">All time</strong>
+  </>,
+  <>
+    Download the ZIP, extract it, and upload{" "}
+    <strong className="text-foreground">followers_1.json</strong> and{" "}
+    <strong className="text-foreground">following.json</strong> below
+  </>,
+];
 
 export default function Home() {
-  const [followersFile, setFollowersFile] = useState<File | null>(null)
-  const [followingFile, setFollowingFile] = useState<File | null>(null)
-  const [result, setResult] = useState<ComparisonResult | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [followersFile, setFollowersFile] = useState<File | null>(null);
+  const [followingFile, setFollowingFile] = useState<File | null>(null);
+  const [result, setResult] = useState<ComparisonResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  const canAnalyze = followersFile && followingFile
+  const canAnalyze = followersFile && followingFile;
 
   const handleAnalyze = useCallback(async () => {
-    if (!followersFile || !followingFile) return
-    setLoading(true)
-    setError(null)
+    if (!followersFile || !followingFile) return;
+    setLoading(true);
+    setError(null);
     try {
       const [followers, following] = await Promise.all([
         parseFollowers(followersFile),
         parseFollowing(followingFile),
-      ])
-      setResult(compareFollows(followers, following))
+      ]);
+      setResult(compareFollows(followers, following));
     } catch (e) {
       setError(
         e instanceof Error
           ? e.message
-          : "Could not parse files. Make sure you uploaded the correct Instagram JSON exports."
-      )
+          : "Could not parse files. Make sure you uploaded the correct Instagram JSON exports.",
+      );
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [followersFile, followingFile])
+  }, [followersFile, followingFile]);
 
   const handleReset = () => {
-    setFollowersFile(null)
-    setFollowingFile(null)
-    setResult(null)
-    setError(null)
-  }
+    setFollowersFile(null);
+    setFollowingFile(null);
+    setResult(null);
+    setError(null);
+  };
 
   return (
     <main className="min-h-screen bg-background flex flex-col items-center px-4 pb-16">
-
       {/* Top bar */}
       <div className="w-full max-w-2xl flex items-center justify-between pt-6 pb-2">
-        <span className="text-sm font-bold tracking-tight text-primary">FollowCheck</span>
+        <span className="text-sm font-bold tracking-tight text-primary">
+          FollowCheck
+        </span>
         <ThemeToggle />
       </div>
 
@@ -74,13 +98,13 @@ export default function Home() {
           Instagram Follow Checker
         </h1>
         <p className="mt-3 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
-          See who doesn&apos;t follow you back — no login, no tracking, 100% in your browser.
+          See who doesn&apos;t follow you back — no login, no tracking, 100% in
+          your browser.
         </p>
       </header>
 
       {!result ? (
         <div className="w-full max-w-2xl flex flex-col gap-5">
-
           {/* How it works */}
           <Card className="shadow-none border-border">
             <CardContent className="pt-5 pb-5">
@@ -89,7 +113,10 @@ export default function Home() {
               </p>
               <ol className="flex flex-col gap-3">
                 {HOW_IT_WORKS.map((step, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 text-sm text-muted-foreground"
+                  >
                     <span className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/15 text-primary text-[11px] font-bold flex items-center justify-center mt-0.5">
                       {i + 1}
                     </span>
@@ -129,7 +156,7 @@ export default function Home() {
 
           <Button
             size="lg"
-            className="w-full font-semibold"
+            className="w-full font-semibold cursor-pointer disabled:cursor-not-allowed"
             disabled={!canAnalyze || loading}
             onClick={handleAnalyze}
           >
@@ -138,30 +165,50 @@ export default function Home() {
         </div>
       ) : (
         <div className="w-full max-w-2xl flex flex-col gap-5">
-
           {/* Summary */}
           <div className="grid grid-cols-3 gap-3">
-            <SummaryCard value={result.notFollowingBack.length} label="Don't follow you back" variant="danger" />
-            <SummaryCard value={result.youDontFollow.length}   label="You don't follow back"  variant="warning" />
-            <SummaryCard value={result.mutual.length}          label="Mutual followers"        variant="success" />
+            <SummaryCard
+              value={result.notFollowingBack.length}
+              label="Don't follow you back"
+              variant="danger"
+            />
+            <SummaryCard
+              value={result.youDontFollow.length}
+              label="You don't follow back"
+              variant="warning"
+            />
+            <SummaryCard
+              value={result.mutual.length}
+              label="Mutual followers"
+              variant="success"
+            />
           </div>
 
           {/* Tabs */}
           <Tabs defaultValue="not_following_back">
-            <TabsList className="w-full h-auto p-1 grid grid-cols-3 bg-muted">
-              <TabsTrigger value="not_following_back" className="flex items-center gap-1.5 text-xs data-[state=active]:bg-background data-[state=active]:shadow-sm">
+            <TabsList className="w-full p-1 grid grid-cols-3 bg-muted h-fit">
+              <TabsTrigger
+                value="not_following_back"
+                className="flex items-center gap-1.5 text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
+              >
                 Don&apos;t Follow Back
                 <Badge className="bg-red-500/15 text-red-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
                   {result.notFollowingBack.length}
                 </Badge>
               </TabsTrigger>
-              <TabsTrigger value="you_dont_follow" className="flex items-center gap-1.5 text-xs data-[state=active]:bg-background data-[state=active]:shadow-sm">
+              <TabsTrigger
+                value="you_dont_follow"
+                className="flex items-center gap-1.5 text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
+              >
                 You Don&apos;t Follow
                 <Badge className="bg-amber-500/15 text-amber-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
                   {result.youDontFollow.length}
                 </Badge>
               </TabsTrigger>
-              <TabsTrigger value="mutual" className="flex items-center gap-1.5 text-xs data-[state=active]:bg-background data-[state=active]:shadow-sm">
+              <TabsTrigger
+                value="mutual"
+                className="flex items-center gap-1.5 text-xs py-2 cursor-pointer data-[state=active]:bg-background data-[state=active]:shadow-sm"
+              >
                 Mutual
                 <Badge className="bg-green-500/15 text-green-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
                   {result.mutual.length}
@@ -170,17 +217,31 @@ export default function Home() {
             </TabsList>
 
             <TabsContent value="not_following_back" className="mt-4">
-              <ResultsTable users={result.notFollowingBack} emptyMessage="Everyone you follow also follows you back!" />
+              <ResultsTable
+                users={result.notFollowingBack}
+                emptyMessage="Everyone you follow also follows you back!"
+              />
             </TabsContent>
             <TabsContent value="you_dont_follow" className="mt-4">
-              <ResultsTable users={result.youDontFollow} emptyMessage="You follow everyone who follows you." />
+              <ResultsTable
+                users={result.youDontFollow}
+                emptyMessage="You follow everyone who follows you."
+              />
             </TabsContent>
             <TabsContent value="mutual" className="mt-4">
-              <ResultsTable users={result.mutual} emptyMessage="No mutual followers found." />
+              <ResultsTable
+                users={result.mutual}
+                emptyMessage="No mutual followers found."
+              />
             </TabsContent>
           </Tabs>
 
-          <Button variant="outline" size="sm" onClick={handleReset} className="w-fit border-border">
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={handleReset}
+            className="w-fit border-border cursor-pointer"
+          >
             <ArrowLeft size={14} className="mr-1.5" />
             Upload new files
           </Button>
@@ -188,8 +249,9 @@ export default function Home() {
       )}
 
       <footer className="mt-auto pt-14 text-xs text-muted-foreground text-center">
-        Your data never leaves your device. All processing happens locally in your browser.
+        Your data never leaves your device. All processing happens locally in
+        your browser.
       </footer>
     </main>
-  )
+  );
 }
