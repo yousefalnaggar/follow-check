@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FollowCheck
 
-## Getting Started
+Compare your Instagram followers and following lists to instantly see who doesn't follow you back, who you don't follow back, and your mutual followers — all without logging in or sharing your data anywhere.
 
-First, run the development server:
+**Live demo:** https://follow-check-gamma.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## How it works
+
+Instagram lets you download a full export of your account data as JSON files. FollowCheck reads those files entirely in your browser, compares the two lists locally, and displays the results. No data is ever uploaded to a server.
+
+1. Go to **Instagram → Settings → Account Center → Your information and permissions → Download your information**
+2. Request your data in **JSON format**
+3. Once the download arrives, unzip it and locate:
+   - `followers_and_following/followers_1.json`
+   - `followers_and_following/following.json`
+4. Upload both files on the site and click **Analyze**
+
+---
+
+## Features
+
+- **Doesn't follow you back** — accounts you follow that aren't following you
+- **You don't follow back** — accounts following you that you haven't followed
+- **Mutual followers** — accounts you and they both follow each other
+- Per-tab search to filter any list by username
+- Direct links to each account's Instagram profile
+- Summary count cards for a quick overview
+- Fully client-side — zero network requests after page load
+- Light and dark mode support
+
+---
+
+## Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router) |
+| Language | TypeScript |
+| Styling | [Tailwind CSS v4](https://tailwindcss.com) |
+| Components | [shadcn/ui](https://ui.shadcn.com) |
+| Icons | [Lucide React](https://lucide.dev) |
+| Deployment | [Vercel](https://vercel.com) |
+
+---
+
+## Project structure
+
+```
+follow-check/
+├── app/
+│   ├── layout.tsx              # Root layout and metadata
+│   ├── page.tsx                # Main page — upload flow and results view
+│   ├── globals.css             # Tailwind base + shadcn token overrides
+│   └── components/
+│       ├── UploadBox.tsx       # Drag-and-drop / click file uploader
+│       ├── ResultsTable.tsx    # Searchable table with profile links
+│       ├── SummaryCard.tsx     # Stat card with color-coded top border
+│       └── SearchBar.tsx       # Inline search input with clear button
+├── components/
+│   └── ui/                     # shadcn/ui primitives (auto-generated)
+├── lib/
+│   ├── parser.ts               # Parses Instagram JSON export formats
+│   ├── compare.ts              # Set-based follower comparison logic
+│   └── utils.ts                # cn() utility (shadcn)
+└── types/
+    └── index.ts                # Shared TypeScript types
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone https://github.com/yousefalnaggar/follow-check.git
+cd follow-check
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Privacy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+FollowCheck processes everything locally in your browser using the [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API). Your Instagram data is never sent to any server, stored, or logged. You can verify this by running the app offline after the page loads.
