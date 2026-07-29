@@ -106,6 +106,7 @@ export default function Home() {
               label="Followers"
               hint="followers_1.json from your Instagram export"
               accepted=".json"
+              expectedName="followers_1"
               file={followersFile}
               onFile={setFollowersFile}
             />
@@ -113,6 +114,7 @@ export default function Home() {
               label="Following"
               hint="following.json from your Instagram export"
               accepted=".json"
+              expectedName="following"
               file={followingFile}
               onFile={setFollowingFile}
             />
