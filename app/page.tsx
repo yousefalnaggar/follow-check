@@ -8,10 +8,19 @@ import { Card, CardContent } from "@/components/ui/card"
 import { UploadBox } from "./components/UploadBox"
 import { ResultsTable } from "./components/ResultsTable"
 import { SummaryCard } from "./components/SummaryCard"
+import { ThemeToggle } from "./components/ThemeToggle"
 import { parseFollowers, parseFollowing } from "@/lib/parser"
 import { compareFollows } from "@/lib/compare"
 import { ComparisonResult } from "@/types"
 import { AlertCircle, ArrowLeft } from "lucide-react"
+
+const HOW_IT_WORKS = [
+  <>Go to <strong className="text-foreground">Instagram → Settings → Accounts Center</strong></>,
+  <>Tap <strong className="text-foreground">Your information &amp; permissions → Export your information</strong></>,
+  <>Select your Instagram account, then choose <strong className="text-foreground">Some of your information → Followers and Following</strong></>,
+  <>Tap <strong className="text-foreground">Export to Device</strong>, choose <strong className="text-foreground">JSON</strong> and <strong className="text-foreground">All time</strong></>,
+  <>Download the ZIP, extract it, and upload <strong className="text-foreground">followers_1.json</strong> and <strong className="text-foreground">following.json</strong> below</>,
+]
 
 export default function Home() {
   const [followersFile, setFollowersFile] = useState<File | null>(null)
@@ -52,42 +61,47 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-background flex flex-col items-center px-4 pb-16">
+
+      {/* Top bar */}
+      <div className="w-full max-w-2xl flex items-center justify-between pt-6 pb-2">
+        <span className="text-sm font-bold tracking-tight text-primary">FollowCheck</span>
+        <ThemeToggle />
+      </div>
+
       {/* Header */}
-      <header className="w-full max-w-2xl pt-10 pb-8 text-center">
-        <h1 className="text-2xl font-bold tracking-tight">FollowCheck</h1>
-        <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-          Know exactly who&apos;s not following you back — no login, no tracking, 100% in your browser.
+      <header className="w-full max-w-2xl pt-6 pb-8 text-center">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">
+          Instagram Follow Checker
+        </h1>
+        <p className="mt-3 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
+          See who doesn&apos;t follow you back — no login, no tracking, 100% in your browser.
         </p>
       </header>
 
       {!result ? (
-        <div className="w-full max-w-2xl flex flex-col gap-6">
+        <div className="w-full max-w-2xl flex flex-col gap-5">
+
           {/* How it works */}
-          <Card>
+          <Card className="shadow-none border-border">
             <CardContent className="pt-5 pb-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">
-                How it works
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground mb-4">
+                How to get your data
               </p>
-              <ol className="flex flex-col gap-2">
-                {[
-                  <>Go to Instagram → <strong>Settings → Account → Download your data</strong></>,
-                  <>Request your data in <strong>JSON format</strong></>,
-                  "Unzip and locate the two files below",
-                  "Upload them here — everything stays on your device",
-                ].map((step, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm">
-                    <span className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/10 text-primary text-[11px] font-bold flex items-center justify-center mt-0.5">
+              <ol className="flex flex-col gap-3">
+                {HOW_IT_WORKS.map((step, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
+                    <span className="flex-shrink-0 w-5 h-5 rounded-full bg-primary/15 text-primary text-[11px] font-bold flex items-center justify-center mt-0.5">
                       {i + 1}
                     </span>
-                    <span className="text-foreground leading-snug">{step}</span>
+                    <span className="leading-snug">{step}</span>
                   </li>
                 ))}
               </ol>
             </CardContent>
           </Card>
 
-          {/* Upload boxes */}
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-2">
+          {/* Upload */}
+          <div className="grid grid-cols-2 gap-4">
             <UploadBox
               label="Followers"
               hint="followers_1.json from your Instagram export"
@@ -105,15 +119,15 @@ export default function Home() {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 rounded-lg border border-destructive/50 bg-destructive/10 text-destructive px-4 py-3 text-sm">
-              <AlertCircle size={16} className="mt-0.5 flex-shrink-0" />
+            <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 text-destructive px-4 py-3 text-sm">
+              <AlertCircle size={15} className="mt-0.5 flex-shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           <Button
-            className="w-full"
             size="lg"
+            className="w-full font-semibold"
             disabled={!canAnalyze || loading}
             onClick={handleAnalyze}
           >
@@ -121,77 +135,57 @@ export default function Home() {
           </Button>
         </div>
       ) : (
-        <div className="w-full max-w-2xl flex flex-col gap-6">
-          {/* Summary cards */}
+        <div className="w-full max-w-2xl flex flex-col gap-5">
+
+          {/* Summary */}
           <div className="grid grid-cols-3 gap-3">
-            <SummaryCard
-              value={result.notFollowingBack.length}
-              label="Don't follow you back"
-              variant="danger"
-            />
-            <SummaryCard
-              value={result.youDontFollow.length}
-              label="You don't follow back"
-              variant="warning"
-            />
-            <SummaryCard
-              value={result.mutual.length}
-              label="Mutual followers"
-              variant="success"
-            />
+            <SummaryCard value={result.notFollowingBack.length} label="Don't follow you back" variant="danger" />
+            <SummaryCard value={result.youDontFollow.length}   label="You don't follow back"  variant="warning" />
+            <SummaryCard value={result.mutual.length}          label="Mutual followers"        variant="success" />
           </div>
 
-          {/* Results tabs */}
+          {/* Tabs */}
           <Tabs defaultValue="not_following_back">
-            <TabsList className="w-full h-auto p-1 grid grid-cols-3">
-              <TabsTrigger value="not_following_back" className="flex items-center gap-2 text-xs sm:text-sm">
+            <TabsList className="w-full h-auto p-1 grid grid-cols-3 bg-muted">
+              <TabsTrigger value="not_following_back" className="flex items-center gap-1.5 text-xs data-[state=active]:bg-background data-[state=active]:shadow-sm">
                 Don&apos;t Follow Back
-                <Badge variant="secondary" className="bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400 text-[10px] px-1.5">
+                <Badge className="bg-red-500/15 text-red-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
                   {result.notFollowingBack.length}
                 </Badge>
               </TabsTrigger>
-              <TabsTrigger value="you_dont_follow" className="flex items-center gap-2 text-xs sm:text-sm">
+              <TabsTrigger value="you_dont_follow" className="flex items-center gap-1.5 text-xs data-[state=active]:bg-background data-[state=active]:shadow-sm">
                 You Don&apos;t Follow
-                <Badge variant="secondary" className="bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400 text-[10px] px-1.5">
+                <Badge className="bg-amber-500/15 text-amber-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
                   {result.youDontFollow.length}
                 </Badge>
               </TabsTrigger>
-              <TabsTrigger value="mutual" className="flex items-center gap-2 text-xs sm:text-sm">
+              <TabsTrigger value="mutual" className="flex items-center gap-1.5 text-xs data-[state=active]:bg-background data-[state=active]:shadow-sm">
                 Mutual
-                <Badge variant="secondary" className="bg-green-100 text-green-600 dark:bg-green-950 dark:text-green-400 text-[10px] px-1.5">
+                <Badge className="bg-green-500/15 text-green-500 border-0 text-[10px] px-1.5 py-0 h-4 rounded-full font-semibold">
                   {result.mutual.length}
                 </Badge>
               </TabsTrigger>
             </TabsList>
 
             <TabsContent value="not_following_back" className="mt-4">
-              <ResultsTable
-                users={result.notFollowingBack}
-                emptyMessage="Everyone you follow also follows you back!"
-              />
+              <ResultsTable users={result.notFollowingBack} emptyMessage="Everyone you follow also follows you back!" />
             </TabsContent>
             <TabsContent value="you_dont_follow" className="mt-4">
-              <ResultsTable
-                users={result.youDontFollow}
-                emptyMessage="You follow everyone who follows you."
-              />
+              <ResultsTable users={result.youDontFollow} emptyMessage="You follow everyone who follows you." />
             </TabsContent>
             <TabsContent value="mutual" className="mt-4">
-              <ResultsTable
-                users={result.mutual}
-                emptyMessage="No mutual followers found."
-              />
+              <ResultsTable users={result.mutual} emptyMessage="No mutual followers found." />
             </TabsContent>
           </Tabs>
 
-          <Button variant="outline" onClick={handleReset} className="w-fit">
-            <ArrowLeft size={15} className="mr-1" />
+          <Button variant="outline" size="sm" onClick={handleReset} className="w-fit border-border">
+            <ArrowLeft size={14} className="mr-1.5" />
             Upload new files
           </Button>
         </div>
       )}
 
-      <footer className="mt-auto pt-12 text-xs text-muted-foreground text-center">
+      <footer className="mt-auto pt-14 text-xs text-muted-foreground text-center">
         Your data never leaves your device. All processing happens locally in your browser.
       </footer>
     </main>

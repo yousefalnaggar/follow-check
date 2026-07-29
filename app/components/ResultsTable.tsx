@@ -27,41 +27,43 @@ export function ResultsTable({ users, emptyMessage }: ResultsTableProps) {
     : users
 
   return (
-    <Card>
-      <div className="flex items-center justify-between px-4 py-3 border-b">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+    <Card className="overflow-hidden shadow-none border-border">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/40">
+        <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
           {users.length} accounts
         </span>
         <SearchBar value={query} onChange={setQuery} />
       </div>
 
       {filtered.length === 0 ? (
-        <div className="py-10 text-center text-sm text-muted-foreground">
+        <div className="py-12 text-center text-sm text-muted-foreground">
           {query ? `No results for "${query}"` : emptyMessage}
         </div>
       ) : (
         <div className="max-h-[420px] overflow-auto">
           <Table>
-            <TableHeader className="sticky top-0 bg-muted/60 backdrop-blur-sm">
-              <TableRow>
-                <TableHead className="w-12">#</TableHead>
-                <TableHead>Username</TableHead>
-                <TableHead className="w-16">Profile</TableHead>
+            <TableHeader className="sticky top-0 z-10 bg-card">
+              <TableRow className="border-border hover:bg-transparent">
+                <TableHead className="w-12 text-xs">#</TableHead>
+                <TableHead className="text-xs">Username</TableHead>
+                <TableHead className="w-14 text-xs">Link</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.map((user, i) => (
-                <TableRow key={user.username}>
-                  <TableCell className="text-muted-foreground tabular-nums text-xs">
+                <TableRow key={user.username} className="border-border">
+                  <TableCell className="text-muted-foreground tabular-nums text-xs py-2.5">
                     {i + 1}
                   </TableCell>
-                  <TableCell className="font-medium">@{user.username}</TableCell>
-                  <TableCell>
+                  <TableCell className="font-medium text-sm py-2.5">
+                    @{user.username}
+                  </TableCell>
+                  <TableCell className="py-2.5">
                     <a
                       href={user.href || `https://instagram.com/${user.username}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
+                      className="text-muted-foreground hover:text-primary transition-colors inline-flex"
                       aria-label={`Open ${user.username} on Instagram`}
                     >
                       <ExternalLink size={14} />

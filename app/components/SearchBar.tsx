@@ -11,21 +11,21 @@ interface SearchBarProps {
 
 export function SearchBar({ value, onChange, placeholder = "Search username…" }: SearchBarProps) {
   return (
-    <div className="relative flex items-center max-w-xs w-full">
-      <Search size={15} className="absolute left-3 text-muted-foreground pointer-events-none" />
+    <div className="relative flex items-center w-full max-w-[240px]">
+      <Search size={14} className="absolute left-3 text-muted-foreground pointer-events-none" />
       <Input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="pl-8 pr-8 h-8 text-sm"
+        className="pl-8 pr-7 h-8 text-sm bg-muted border-0 focus-visible:ring-1"
       />
       {value && (
         <button
-          className="absolute right-2 text-muted-foreground hover:text-foreground"
+          className="absolute right-2 text-muted-foreground hover:text-foreground transition-colors"
           onClick={() => onChange("")}
-          aria-label="Clear"
+          aria-label="Clear search"
         >
-          <X size={14} />
+          <X size={13} />
         </button>
       )}
     </div>
