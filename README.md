@@ -6,16 +6,14 @@ Compare your Instagram followers and following lists to instantly see who doesn'
 
 ---
 
-## How it works
+## How to get your Instagram data
 
-Instagram lets you download a full export of your account data as JSON files. FollowCheck reads those files entirely in your browser, compares the two lists locally, and displays the results. No data is ever uploaded to a server.
-
-1. Go to **Instagram → Settings → Account Center → Your information and permissions → Download your information**
-2. Request your data in **JSON format**
-3. Once the download arrives, unzip it and locate:
-   - `followers_and_following/followers_1.json`
-   - `followers_and_following/following.json`
-4. Upload both files on the site and click **Analyze**
+1. Open Instagram and go to **Settings → Accounts Center**
+2. Tap **Your information & permissions → Export your information**
+3. Select your Instagram account
+4. Choose **Some of your information → Followers and Following**
+5. Tap **Export to Device**, then choose **JSON** format and **All time**
+6. Download the ZIP, extract it, and upload `followers_1.json` and `following.json` to the site
 
 ---
 
@@ -27,8 +25,8 @@ Instagram lets you download a full export of your account data as JSON files. Fo
 - Per-tab search to filter any list by username
 - Direct links to each account's Instagram profile
 - Summary count cards for a quick overview
+- Dark mode by default with a light/dark toggle
 - Fully client-side — zero network requests after page load
-- Light and dark mode support
 
 ---
 
@@ -41,6 +39,7 @@ Instagram lets you download a full export of your account data as JSON files. Fo
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) |
 | Components | [shadcn/ui](https://ui.shadcn.com) |
 | Icons | [Lucide React](https://lucide.dev) |
+| Theming | [next-themes](https://github.com/pacocoursey/next-themes) |
 | Deployment | [Vercel](https://vercel.com) |
 
 ---
@@ -52,8 +51,10 @@ follow-check/
 ├── app/
 │   ├── layout.tsx              # Root layout and metadata
 │   ├── page.tsx                # Main page — upload flow and results view
-│   ├── globals.css             # Tailwind base + shadcn token overrides
+│   ├── providers.tsx           # next-themes ThemeProvider wrapper
+│   ├── globals.css             # Design tokens (light + dark), Tailwind base
 │   └── components/
+│       ├── ThemeToggle.tsx     # Light/dark mode toggle button
 │       ├── UploadBox.tsx       # Drag-and-drop / click file uploader
 │       ├── ResultsTable.tsx    # Searchable table with profile links
 │       ├── SummaryCard.tsx     # Stat card with color-coded top border
